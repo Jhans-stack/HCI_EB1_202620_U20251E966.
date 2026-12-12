@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huerto Vecinal | Gestión comunitaria y cultivo accesible</title>
+    <meta name="description" content="Plataforma del Huerto Vecinal para jóvenes con poco tiempo, adultos principiantes en cultivo y coordinación comunitaria.">
+    <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <a class="salto" href="#segmentos">Saltar al contenido</a>
+
+    <header class="cabecera">
+        <div class="contenedor barra">
+            <a class="marca" href="index.html">
+                <img src="assets/icons/logo.svg" alt="" width="40" height="40">
+                <span>Huerto Vecinal</span>
+            </a>
+
+            <button id="boton-menu" class="hamburguesa" type="button"
+                    aria-controls="navegacion" aria-expanded="false">
+                <span class="lineas" aria-hidden="true"><span></span><span></span><span></span></span>
+                Menú
+            </button>
+
+            <nav id="navegacion" class="navegacion" aria-label="Navegación principal">
+                <ul class="menu">
+                    <li><button type="button" class="nav-vista activo" data-ir="vista-segmento-1" aria-current="page">Segmento 1</button></li>
+                    <li><button type="button" class="nav-vista" data-ir="vista-segmento-2">Segmento 2</button></li>
+                    <li><button type="button" class="nav-vista" data-ir="vista-segmento-3">Segmento 3</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="contenedor hero-grid">
+                <div class="hero-texto">
+                    <p class="hero-aviso">Diseño centrado en las personas · HCI</p>
+                    <h1>Huerto Vecinal: organización clara para cada vecino</h1>
+                    <p class="hero-lead">Interfaz adaptada según el tiempo disponible, la experiencia en cultivo y el rol de coordinación del huerto comunitario.</p>
+
+                    <div class="hero-acciones">
+                        <a class="btn-naranja" href="#segmentos">Explorar los 3 segmentos</a>
+                        <a class="enlace-flecha" href="#paleta">Ver regla 60-30-10</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion" id="segmentos">
+            <div class="contenedor">
+                <h2>Tres experiencias diseñadas para cada segmento</h2>
+                <p class="seccion-lead">Selecciona un segmento en la cabecera o en las pestañas para interactuar con su pantalla y sus controles.</p>
+
+                <div class="barra-segmentos" role="tablist" aria-label="Segmentos de usuario">
+                    <button type="button" id="tab-seg-1" class="tab-segmento activo" role="tab" data-vista="vista-segmento-1" aria-controls="vista-segmento-1" aria-selected="true">
+                        <span class="tab-cabecera">Segmento 1 · Jóvenes con poco tiempo</span>
+                        <small>Interfaz móvil · Tareas rápidas y alerta de estado</small>
+                    </button>
+
+                    <button type="button" id="tab-seg-2" class="tab-segmento" role="tab" data-vista="vista-segmento-2" aria-controls="vista-segmento-2" aria-selected="false" tabindex="-1">
+                        <span class="tab-cabecera">Segmento 2 · Adultos principiantes en cultivo</span>
+                        <small>Interfaz web · Guía, foro de preguntas y anotaciones</small>
+                    </button>
+
+                    <button type="button" id="tab-seg-3" class="tab-segmento" role="tab" data-vista="vista-segmento-3" aria-controls="vista-segmento-3" aria-selected="false" tabindex="-1">
+                        <span class="tab-cabecera">Segmento 3 · Coordinador del huerto</span>
+                        <small>Interfaz web · Participantes, Share Tools y Security</small>
+                    </button>
+                </div>
+
+                <article id="vista-segmento-1" class="panel-ruta vista-segmento" role="tabpanel" aria-labelledby="tab-seg-1">
+                    <div class="encabezado-pantalla">
+                        <div>
+                            <span class="migas-pan">Huerto Vecinal &gt; Segmento 1 (Interfaz móvil)</span>
+                            <h3>Jóvenes con poca disponibilidad de tiempo</h3>
+                        </div>
+                        <span class="chip-estado chip-info">Vista móvil · 390 px</span>
+                    </div>
+
+                    <div class="marco-movil">
+                        <div class="movil-top">
+                            <strong>Huerto Vecinal · Turno rápido</strong>
+                            <span id="contador-tareas-movil">2 tareas activas</span>
+                        </div>
+
+                        <div class="movil-cuerpo">
+                            <div id="alerta-movil" class="aviso-plazo" role="status" aria-live="polite">
+                                <p id="texto-alerta-movil">✓ Sistema listo: marca o registra una microtarea en segundos.</p>
+                            </div>
+
+                            <div class="tarjeta">
+                                <h3>Registrar tarea rápida</h3>
+                                <form id="form-tarea-movil" novalidate>
+                                    <div class="campo-grupo">
+                                        <label for="input-nombre-tarea">¿Qué tarea realizarás?</label>
+                                        <input type="text" id="input-nombre-tarea" class="campo" placeholder="Ej. Regar cama de lechugas">
+                                    </div>
+                                    <div class="campo-grupo">
+                                        <label for="select-tiempo-tarea">Tiempo estimado</label>
+                                        <select id="select-tiempo-tarea" class="campo">
+                                            <option value="10 min">10 min</option>
+                                            <option value="15 min">15 min</option>
+                                            <option value="25 min">25 min</option>
+                                        </select>
+                                    </div>
+                                    <p id="error-tarea-movil" class="mensaje-error oculto" role="alert">Escribe el nombre de la tarea antes de registrarla.</p>
+                                    <button type="submit" class="btn-naranja btn-ancho">Registrar tarea</button>
+                                </form>
+                            </div>
+
+                            <div class="tarjeta">
+                                <h3>Mis tareas asignadas</h3>
+                                <ul id="lista-tareas-movil" class="lista-limpia">
+                                    <li class="item-tarea" data-estado="Pendiente">
+                                        <div class="item-cabecera">
+                                            <strong>Riego rápido · Parcela Norte (10 min)</strong>
+                                            <span class="chip-estado chip-pendiente">Pendiente</span>
+                                        </div>
+                                        <div class="tarjeta-acciones">
+                                            <button type="button" class="btn-naranja btn-marcar-tarea" data-accion="Completada">Marcar completada</button>
+                                            <button type="button" class="btn-borde btn-marcar-tarea" data-accion="Sin cumplir">Sin cumplir</button>
+                                        </div>
+                                    </li>
+
+                                    <li class="item-tarea" data-estado="Pendiente">
+                                        <div class="item-cabecera">
+                                            <strong>Retirar hojas secas · Tomates (15 min)</strong>
+                                            <span class="chip-estado chip-pendiente">Pendiente</span>
+                                        </div>
+                                        <div class="tarjeta-acciones">
+                                            <button type="button" class="btn-naranja btn-marcar-tarea" data-accion="Completada">Marcar completada</button>
+                                            <button type="button" class="btn-borde btn-marcar-tarea" data-accion="Sin cumplir">Sin cumplir</button>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <nav class="nav-inferior-movil" aria-label="Navegación móvil">
+                            <button type="button" class="activo">Mis tareas</button>
+                            <button type="button">Registrar</button>
+                            <button type="button">Alertas</button>
+                        </nav>
+                    </div>
+
+                    <details class="detalle-principios separado-lg">
+                        <summary>Principios de HCI aplicados en Segmento 1</summary>
+                        <ul>
+                            <li><strong>Visibilidad del estado del sistema:</strong> Confirmación inmediata «Alerta enviada» y cambio visible de etiqueta (`Pendiente`, `Completada`, `Sin cumplir`).</li>
+                            <li><strong>Considera la situación del usuario:</strong> Marco móvil compacto, tareas acotadas por minutos y botones grandes de al menos 44 px para uso rápido con una mano.</li>
+                            <li><strong>Prevención de errores:</strong> Validación antes de guardar tareas vacías y confirmación explícita del estado enviado al grupo.</li>
+                        </ul>
+                    </details>
+                </article>
+
+                <article id="vista-segmento-2" class="panel-ruta vista-segmento oculto" role="tabpanel" aria-labelledby="tab-seg-2">
+                    <div class="encabezado-pantalla">
+                        <div>
+                            <span class="migas-pan">Huerto Vecinal &gt; Segmento 2 (Interfaz web)</span>
+                            <h3>Adultos con poca experiencia en cultivo de plantas</h3>
+                        </div>
+                        <div class="accesibilidad-mini">
+                            <button type="button" class="btn-borde" id="btn-texto-grande" aria-pressed="false">Texto grande (A+)</button>
+                            <button type="button" class="btn-borde" id="btn-alto-contraste" aria-pressed="false">Alto contraste</button>
+                        </div>
+                    </div>
+
+                    <div class="grid-web-dos">
+                        <div>
+                            <div class="tarjeta">
+                                <h3>1. Guía básica de cultivo paso a paso</h3>
+                                <p>Consulta los cuidados esenciales según el tipo de planta antes de intervenir tu parcela.</p>
+
+                                <div class="campo-grupo">
+                                    <label for="select-cultivo-guia">Selecciona una planta:</label>
+                                    <select id="select-cultivo-guia" class="campo">
+                                        <option value="tomate">Tomate cherry</option>
+                                        <option value="lechuga">Lechuga crespa</option>
+                                        <option value="albahaca">Albahaca aromática</option>
+                                    </select>
+                                </div>
+
+                                <div id="contenido-guia-cultivo" class="caja-destacada">
+                                    <h4>Tomate cherry · Cuidados iniciales</h4>
+                                    <ul>
+                                        <li><strong>Riego:</strong> 3 veces por semana directo a la raíz, sin mojar las hojas.</li>
+                                        <li><strong>Luz solar:</strong> Mínimo 6 horas de sol directo al día.</li>
+                                        <li><strong>Señal de alerta:</strong> Hojas inferiores amarillas indican exceso de agua.</li>
+                                    </ul>
+                                </div>
+
+                                <button type="button" class="btn-borde separado-sm" id="btn-glosario-cultivo" aria-expanded="false" aria-controls="caja-glosario-cultivo">¿Qué significa «Sustrato y drenaje»?</button>
+                                <div id="caja-glosario-cultivo" class="glosario-caja oculto">
+                                    <strong>Glosario sencillo:</strong> El <em>sustrato</em> es la tierra preparada con nutrientes para la planta, y el <em>drenaje</em> es la capacidad de la maceta o parcela para dejar salir el agua sobrante sin pudrir las raíces.
+                                </div>
+                            </div>
+
+                            <div class="tarjeta">
+                                <h3>2. Preguntas y respuestas (Foro vecinal)</h3>
+                                <form id="form-foro" class="separado-sm" novalidate>
+                                    <div class="campo-grupo">
+                                        <label for="input-autor-foro">Tu nombre</label>
+                                        <input type="text" id="input-autor-foro" class="campo" placeholder="Ej. Sra. Carmen">
+                                    </div>
+                                    <div class="campo-grupo">
+                                        <label for="input-pregunta-foro">Escribe tu duda sobre cultivo</label>
+                                        <input type="text" id="input-pregunta-foro" class="campo" placeholder="Ej. ¿Cada cuánto debo abonar la albahaca?">
+                                    </div>
+                                    <p id="error-foro" class="mensaje-error oculto" role="alert">Completa tu nombre y tu pregunta para publicarla en el foro.</p>
+                                    <button type="submit" class="btn-azul">Publicar pregunta en el foro</button>
+                                </form>
+
+                                <div id="lista-foro" class="separado">
+                                    <div class="item-foro">
+                                        <strong>Pregunta de Sr. Jorge:</strong> ¿Por qué las hojas de mi lechuga tienen agujeros pequeños?
+                                        <p class="respuesta-foro"><strong>✓ Respuesta verificada:</strong> Suele ser presencia de caracoles nocturnos. Revisa el borde de la cama al atardecer y retíralos manualmente.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="tarjeta">
+                                <h3>3. Formulario de anotaciones de mi parcela</h3>
+                                <p>Registra tus observaciones para recordar qué hiciste en cada visita al huerto.</p>
+
+                                <form id="form-anotaciones" novalidate>
+                                    <div class="campo-grupo">
+                                        <label for="input-parcela-nota">Parcela o planta</label>
+                                        <input type="text" id="input-parcela-nota" class="campo" placeholder="Ej. Bancal 4 · Tomates">
+                                    </div>
+                                    <div class="campo-grupo">
+                                        <label for="select-actividad-nota">Actividad realizada</label>
+                                        <select id="select-actividad-nota" class="campo">
+                                            <option value="Riego">Riego</option>
+                                            <option value="Abono orgánico">Abono orgánico</option>
+                                            <option value="Poda de hojas">Poda de hojas</option>
+                                            <option value="Control de plagas">Control de plagas</option>
+                                        </select>
+                                    </div>
+                                    <div class="campo-grupo">
+                                        <label for="textarea-observacion">Observación del estado de la planta</label>
+                                        <textarea id="textarea-observacion" class="campo" rows="3" placeholder="Ej. Tierra húmeda, aparecieron dos brotes nuevos."></textarea>
+                                    </div>
+                                    <p id="error-anotacion" class="mensaje-error oculto" role="alert">Ingresa la parcela y una observación antes de guardar.</p>
+                                    <button type="submit" class="btn-naranja btn-ancho">Guardar anotación</button>
+                                </form>
+
+                                <p id="feedback-anotacion" class="chip-estado chip-cumple oculto separado" role="status" aria-live="polite"></p>
+
+                                <div class="separado">
+                                    <h4>Historial reciente de anotaciones</h4>
+                                    <ul id="lista-anotaciones" class="lista-limpia">
+                                        <li class="item-nota">
+                                            <strong>Bancal 2 · Lechugas (Riego):</strong> Tierra seca al llegar; se regó por 5 minutos.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <details class="detalle-principios separado-lg">
+                        <summary>Principios de HCI aplicados en Segmento 2</summary>
+                        <ul>
+                            <li><strong>Simplicidad y lenguaje del usuario:</strong> Guía estructurada por pasos claros y glosario integrado para evitar jerga agronómica.</li>
+                            <li><strong>Reconocer antes que recordar:</strong> Listas desplegables con actividades predefinidas y bitácora visible en la misma pantalla.</li>
+                            <li><strong>Ofrecer opciones y diseño inclusivo:</strong> Botones de texto grande (`A+`) y alto contraste para facilitar la lectura prolongada.</li>
+                        </ul>
+                    </details>
+                </article>
+
+                <article id="vista-segmento-3" class="panel-ruta vista-segmento oculto" role="tabpanel" aria-labelledby="tab-seg-3">
+                    <div class="encabezado-pantalla">
+                        <div>
+                            <span class="migas-pan">Huerto Vecinal &gt; Segmento 3 (Coordinación y Security)</span>
+                            <h3>Panel del Coordinador · Participantes, Share Tools y Security</h3>
+                        </div>
+                        <div class="selector-rol-box">
+                            <label for="select-rol-activo">Rol actual:</label>
+                            <select id="select-rol-activo" class="campo campo-compacto">
+                                <option value="coordinador">Coordinador (Autorizado)</option>
+                                <option value="vecino">Vecino participante (Sin permiso)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid-web-dos">
+                        <div>
+                            <div class="tarjeta">
+                                <h3>1. Registro de participantes</h3>
+                                <form id="form-participante" novalidate>
+                                    <div class="campo-grupo">
+                                        <label for="input-nombre-participante">Nombre completo del vecino</label>
+                                        <input type="text" id="input-nombre-participante" class="campo" placeholder="Ej. Lucía Mendoza">
+                                    </div>
+                                    <div class="campo-grupo">
+                                        <label for="select-perfil-participante">Perfil y turno asignado</label>
+                                        <select id="select-perfil-participante" class="campo">
+                                            <option value="Joven · Turno Express">Joven · Turno Express</option>
+                                            <option value="Adulto · Parcela Familiar">Adulto · Parcela Familiar</option>
+                                            <option value="Apoyo · Mantenimiento">Apoyo · Mantenimiento</option>
+                                        </select>
+                                    </div>
+                                    <p id="error-participante" class="mensaje-error oculto" role="alert">Escribe el nombre del participante para registrarlo.</p>
+                                    <button type="submit" class="btn-azul">Registrar participante</button>
+                                </form>
+
+                                <div class="tabla-scroll separado">
+                                    <table class="tabla-comparador">
+                                        <thead>
+                                            <tr>
+                                                <th>Participante</th>
+                                                <th>Perfil asignado</th>
+                                                <th>Estado</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tabla-participantes-body">
+                                            <tr>
+                                                <td>Mateo Quispe</td>
+                                                <td>Joven · Turno Express</td>
+                                                <td><span class="chip-estado chip-cumple">✓ Activo</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Rosa Delgado</td>
+                                                <td>Adulto · Parcela Familiar</td>
+                                                <td><span class="chip-estado chip-cumple">✓ Activo</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="tarjeta">
+                                <h3>2. Share Tools · Herramientas compartidas</h3>
+                                <p>Control de préstamo y registro de quién utiliza cada herramienta del huerto.</p>
+
+                                <form id="form-herramienta" class="separado-sm" novalidate>
+                                    <div class="campo-grupo">
+                                        <label for="select-herramienta">Herramienta</label>
+                                        <select id="select-herramienta" class="campo">
+                                            <option value="Pala de mano #01">Pala de mano #01</option>
+                                            <option value="Regadera metálica #02">Regadera metálica #02</option>
+                                            <option value="Tijera de podar #03">Tijera de podar #03</option>
+                                        </select>
+                                    </div>
+                                    <div class="campo-grupo">
+                                        <label for="input-usuario-herramienta">Persona que la retira</label>
+                                        <input type="text" id="input-usuario-herramienta" class="campo" placeholder="Ej. Mateo Quispe">
+                                    </div>
+                                    <p id="error-herramienta" class="mensaje-error oculto" role="alert">Indica el nombre de la persona que usará la herramienta.</p>
+                                    <button type="submit" class="btn-naranja">Registrar préstamo</button>
+                                </form>
+
+                                <div class="tabla-scroll separado">
+                                    <table class="tabla-comparador">
+                                        <thead>
+                                            <tr>
+                                                <th>Herramienta</th>
+                                                <th>Estado actual</th>
+                                                <th>Usuario registrado</th>
+                                                <th>Acción</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tabla-herramientas-body">
+                                            <tr data-tool="Pala de mano #01">
+                                                <td>Pala de mano #01</td>
+                                                <td><span class="chip-estado chip-pendiente">En uso</span></td>
+                                                <td>Rosa Delgado</td>
+                                                <td><button type="button" class="btn-borde btn-devolver-tool">Marcar devuelta</button></td>
+                                            </tr>
+                                            <tr data-tool="Regadera metálica #02">
+                                                <td>Regadera metálica #02</td>
+                                                <td><span class="chip-estado chip-cumple">✓ Disponible</span></td>
+                                                <td>—</td>
+                                                <td><span class="texto-apoyo">Lista para uso</span></td>
+                                            </tr>
+                                            <tr data-tool="Tijera de podar #03">
+                                                <td>Tijera de podar #03</td>
+                                                <td><span class="chip-estado chip-cumple">✓ Disponible</span></td>
+                                                <td>—</td>
+                                                <td><span class="texto-apoyo">Lista para uso</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="tarjeta tarjeta-security">
+                                <div class="item-cabecera">
+                                    <h3>3. Security · Acceso exclusivo Coordinador</h3>
+                                    <span id="badge-security" class="chip-estado chip-cumple">✓ Rol verificado</span>
+                                </div>
+
+                                <div id="alerta-bloqueo-security" class="mensaje-error oculto" role="alert">
+                                    ✗ Acceso denegado: Solo el Coordinador del Huerto puede visualizar y administrar la sección Security. Cambia el selector superior a «Coordinador (Autorizado)» para desbloquear.
+                                </div>
+
+                                <div id="panel-security-contenido">
+                                    <p>Registro de auditoría de accesos, permisos de herramientas y control de seguridad del huerto.</p>
+
+                                    <div class="caja-destacada">
+                                        <strong>Bitácora de auditoría reciente:</strong>
+                                        <ul id="lista-auditoria-security" class="lista-limpia separado-sm">
+                                            <li><strong>08:15 · Coordinador:</strong> Verificó inventario de herramientas compartidas.</li>
+                                            <li><strong>08:20 · Rosa Delgado:</strong> Retiró Pala de mano #01 con registro validado.</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="campo-grupo separado">
+                                        <label for="input-pin-security">PIN de confirmación para cierre de casillero</label>
+                                        <input type="password" id="input-pin-security" class="campo" placeholder="Ingresa PIN (ej. 2026)">
+                                    </div>
+                                    <button type="button" class="btn-azul btn-ancho" id="btn-validar-security">Registrar cierre seguro</button>
+                                    <p id="feedback-security" class="chip-estado chip-cumple oculto separado" role="status" aria-live="polite"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <details class="detalle-principios separado-lg">
+                        <summary>Principios de HCI aplicados en Segmento 3</summary>
+                        <ul>
+                            <li><strong>Control y prevención de errores:</strong> Restricción explícita de la sección <em>Security</em> según el rol activo, con mensaje claro de causa y solución.</li>
+                            <li><strong>Consistencia y arquitectura de objetos:</strong> Tablas uniformes para participantes y herramientas con estado, responsable y acción en la misma posición.</li>
+                            <li><strong>Visibilidad del estado:</strong> Trazabilidad en tiempo real de quién tiene cada herramienta compartida y registro de auditoría inmediato.</li>
+                        </ul>
+                    </details>
+                </article>
+            </div>
+        </section>
+
+        <section class="seccion seccion-clara" id="paleta">
+            <div class="contenedor">
+                <h2>Jerarquía visual y paleta 60-30-10</h2>
+                <p class="seccion-lead">Distribución de color mantenida en toda la aplicación para garantizar legibilidad, confianza y jerarquía de acciones.</p>
+
+                <div class="paleta-grid">
+                    <div class="muestra-color muestra-60">
+                        <h3>60 % · Dominante: Blanco hueso</h3>
+                        <p>Fondo principal (`#FAF7F0`) para leer tareas, guías y tablas sin fatiga visual.</p>
+                    </div>
+                    <div class="muestra-color muestra-30">
+                        <h3>30 % · Secundario: Azul marino</h3>
+                        <p>Cabecera (`#1F2A44`), títulos, navegación y encabezados de tabla que ordenan la información.</p>
+                    </div>
+                    <div class="muestra-color muestra-10">
+                        <h3>10 % · Acento: Naranja</h3>
+                        <p>Reservado (`#B8490E`) para las acciones principales de registro, préstamo y confirmación.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor barra">
+            <a class="marca" href="index.html">
+                <img src="assets/icons/logo.svg" alt="" width="36" height="36">
+                <span>Huerto Vecinal</span>
+            </a>
+            <p class="aviso">Prototipo web HCI · Arquitectura de información, usabilidad y diseño inclusivo.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
